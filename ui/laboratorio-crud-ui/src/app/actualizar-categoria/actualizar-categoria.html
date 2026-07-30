@@ -1,0 +1,17 @@
+<form class="wide-card" (submit)="onSubmit($event)">
+  <h1>Mantenimiento categorias</h1>
+  <p>{{ descripcionFormulario() }}</p>
+
+  <mat-form-field>
+    <mat-label for="nombre">nombre</mat-label>
+    <input matInput id="nombre" type="text" [formField]="actualizarForm.nombre" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label for="descripcion">descripcion</mat-label>
+    <input matInput id="descripcion" type="text" [formField]="actualizarForm.descripcion" />
+  </mat-form-field>
+
+  <button matButton="filled" type="submit">Guardar</button>
+  <button matButton="filled" type="button" (click)="limpiarForm()">Limpiar formulario</button>
+</form>

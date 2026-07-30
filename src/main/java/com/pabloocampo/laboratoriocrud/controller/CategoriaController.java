@@ -24,7 +24,7 @@ public class CategoriaController {
         this.productoService = productoService;
     }
 
-    @GetMapping("/")
+    @GetMapping("/listar")
     @PreAuthorize("hasAnyRole('USER', 'SUPER_ADMIN')")
     public List<CategoriaDTO> listarCategorias(){
         return categoriaService.listarCategorias();
@@ -32,29 +32,31 @@ public class CategoriaController {
 
     @GetMapping("/buscar")
     @PreAuthorize("hasAnyRole('USER', 'SUPER_ADMIN')")
-    public CategoriaDTO buscarCategoria(@RequestParam(name = "nombre") String nombreCategoria){
-        return categoriaService.buscarCategoriaPorNombre(nombreCategoria);
+    public CategoriaDTO buscarCategoria(@RequestParam(name = "id") long id){
+        return categoriaService.buscarCategoriaPorId(id);
     }
 
-    @PostMapping("/")
+    @PostMapping("/crear")
     @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
-    public CategoriaDTO crearCategoria (@RequestBody Categoria unaCategoria){
+    public CategoriaDTO crearCategoria (@RequestBody CategoriaDTO unaCategoria){
         return categoriaService.crearCategoria(unaCategoria);
+    }
+
+    @PostMapping("/guardar")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
+    public CategoriaDTO guardarCategoria (@RequestBody CategoriaDTO unaCategoria){
+        return categoriaService.guardarCategoria(unaCategoria);
     }
 
     @PatchMapping("/actualizar")
     @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
-    public CategoriaDTO actualizarCategoria(@RequestBody Categoria unCategoria){
+    public CategoriaDTO actualizarCategoria(@RequestBody CategoriaDTO unCategoria){
         return categoriaService.actualizarCategoria(unCategoria);
     }
 
     @DeleteMapping("/eliminar")
     @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
     public String eliminarCategoria(@RequestParam(name = "id") Long idCategoria){
-//        List<Producto> productos = productoService.buscarProductosPorCategoria(idCategoria);
-//        if(!productos.isEmpty()){
-//            return "No se puede eliminar la categoria con el ID proporcionado porque existen productos asociados a ella.";
-//        }
         return categoriaService.eliminarCategoria(idCategoria);
     }
 }

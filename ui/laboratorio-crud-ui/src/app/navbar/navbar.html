@@ -1,0 +1,20 @@
+<mat-toolbar class="navbar">
+  <span class="navbar-title">Laboratorio CRUD</span>
+  <span class="navbar-spacer"></span>
+  <nav class="navbar-menu">
+    @for (item of menuItems(); track item.route) {
+      <button
+        mat-button
+        type="button"
+        [routerLink]="item.route"
+        routerLinkActive="sidebar__item--activa"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        {{ item.label }}
+      </button>
+    }
+    @if (authUser()) {
+      <button mat-button type="button" (click)="cerrarSesion()">Cerrar sesión</button>
+    }
+  </nav>
+</mat-toolbar>

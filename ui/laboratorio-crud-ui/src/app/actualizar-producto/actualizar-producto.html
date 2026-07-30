@@ -1,0 +1,43 @@
+<form class="wide-card" (submit)="onSubmit($event)">
+  <h1>Mantenimiento productos</h1>
+  <p>{{ descripcionFormulario() }}</p>
+
+  <mat-form-field>
+    <mat-label for="nombre">nombre</mat-label>
+    <input matInput id="nombre" type="text" [formField]="actualizarForm.nombre" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label for="descripcion">descripcion</mat-label>
+    <input matInput id="descripcion" type="text" [formField]="actualizarForm.descripcion" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label for="precio">precio</mat-label>
+    <input matInput id="precio" type="number" [formField]="actualizarForm.precio" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label for="cantidadEnStock">cantidadEnStock</mat-label>
+    <input
+      matInput
+      id="cantidadEnStock"
+      type="number"
+      [formField]="actualizarForm.cantidadEnStock"
+    />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label for="categoria">categoria</mat-label>
+    <mat-select [formField]="actualizarForm.categoria">
+      @for (categoria of categorias(); track categoria.id) {
+        <mat-option [value]="categoria.id">
+          {{ categoria.nombre }}
+        </mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <button matButton="filled" type="submit">Guardar</button>
+  <button matButton="filled" type="button" (click)="limpiarForm()">Limpiar formulario</button>
+</form>

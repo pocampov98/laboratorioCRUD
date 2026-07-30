@@ -26,8 +26,29 @@ public class ProductoService {
         this.productoMapper = productoMapper;
     }
 
-    public ProductoDTO crearProducto(Producto unProducto){
-        return productoMapper.productoToDTO(productoRepository.save(unProducto));
+    public ProductoDTO crearProducto(ProductoDTO unProducto){
+        Producto nuevoProducto =  new Producto();
+        nuevoProducto.setNombre(unProducto.getNombre());
+        nuevoProducto.setDescripcion(unProducto.getDescripcion());
+        nuevoProducto.setPrecio(unProducto.getPrecio());
+        nuevoProducto.setCantidadEnStock(unProducto.getCantidadEnStock());
+
+        if(unProducto.getCategoria() != 0){
+            long idProducto = productoRepository.save(nuevoProducto).getId();
+            return asociarCategoriaProducto(idProducto, unProducto.getCategoria());
+        }
+
+        return productoMapper.productoToDTO(productoRepository.save(nuevoProducto));
+    }
+
+    public ProductoDTO guardarProducto(ProductoDTO unProducto){
+        Optional<Producto> producto = productoRepository.findById(unProducto.getId());
+
+        if(producto.isEmpty()){
+            return crearProducto(unProducto);
+        } else {
+            return actualizarProducto(unProducto);
+        }
     }
 
     public List<ProductoDTO> listarProductos(){
@@ -49,7 +70,7 @@ public class ProductoService {
         return productoRepository.findAllByCategoria_Id(idCategoria);
     }
 
-    public ProductoDTO actualizarProducto(Producto unProducto){
+    public ProductoDTO actualizarProducto(ProductoDTO unProducto){
         Optional<Producto> producto = productoRepository.findById(unProducto.getId());
 
         if(producto.isEmpty()){
@@ -59,6 +80,12 @@ public class ProductoService {
         producto.get().setDescripcion(unProducto.getDescripcion());
         producto.get().setPrecio(unProducto.getPrecio());
         producto.get().setCantidadEnStock(unProducto.getCantidadEnStock());
+
+
+        if(unProducto.getCategoria() != 0){
+            asociarCategoriaProducto(unProducto.getId(), unProducto.getCategoria());
+        }
+
         productoRepository.save(producto.get());
 
         return productoMapper.productoToDTO(producto.get());

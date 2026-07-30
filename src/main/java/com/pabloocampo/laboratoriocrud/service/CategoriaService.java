@@ -24,8 +24,11 @@ public class CategoriaService {
         this.productoRepository = productoRepository;
     }
 
-    public CategoriaDTO crearCategoria(Categoria unaCategoria){
-        return categoriaMapper.categoriaToDTO(categoriaRepository.save(unaCategoria));
+    public CategoriaDTO crearCategoria(CategoriaDTO unaCategoria){
+        Categoria nuevaCategoria = new Categoria();
+        nuevaCategoria.setNombre(unaCategoria.getNombre());
+        nuevaCategoria.setDescripcion(unaCategoria.getDescripcion());
+        return categoriaMapper.categoriaToDTO(categoriaRepository.save(nuevaCategoria));
     }
 
     public List<CategoriaDTO> listarCategorias(){
@@ -43,11 +46,21 @@ public class CategoriaService {
         return categoriaMapper.categoriaToDTO(categoriaRepository.findByNombreIgnoreCase(nombreCategoria).get());
     }
 
-    public Optional<Categoria> buscarCategoriaPorId(Long idCategoria){
-        return categoriaRepository.findById(idCategoria);
+    public CategoriaDTO buscarCategoriaPorId(Long idCategoria){
+        return categoriaMapper.categoriaToDTO(categoriaRepository.findById(idCategoria).get());
     }
 
-    public CategoriaDTO actualizarCategoria(Categoria unCategoria){
+    public CategoriaDTO guardarCategoria(CategoriaDTO unCategoria){
+        Optional<Categoria> categoria = categoriaRepository.findById(unCategoria.getId());
+
+        if(categoria.isEmpty()){
+            return crearCategoria(unCategoria);
+        } else {
+            return actualizarCategoria(unCategoria);
+        }
+    }
+
+    public CategoriaDTO actualizarCategoria(CategoriaDTO unCategoria){
         Optional<Categoria> categoria = categoriaRepository.findById(unCategoria.getId());
 
         if(categoria.isEmpty()){

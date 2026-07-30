@@ -1,0 +1,53 @@
+<div class="container">
+  <form class="card" (submit)="onSubmit($event)">
+    <h1>Crear cuenta</h1>
+    <p>Completa los datos para registrarte.</p>
+
+    <mat-form-field>
+      <mat-label>Nombre</mat-label>
+      <input
+        matInput
+        id="nombre"
+        [formField]="registroForm.name"
+        type="text"
+        placeholder="Tu nombre"
+      />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Apellido</mat-label>
+      <input
+        matInput
+        id="apellido"
+        [formField]="registroForm.lastname"
+        type="text"
+        placeholder="Tu apellido"
+      />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Correo electrónico</mat-label>
+      <input
+        matInput
+        id="email"
+        [formField]="registroForm.email"
+        type="email"
+        placeholder="tu@correo.com"
+      />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Contraseña</mat-label>
+      <input
+        matInput
+        id="password"
+        [formField]="registroForm.password"
+        type="password"
+        placeholder="••••••••"
+      />
+    </mat-form-field>
+
+    <button matButton="filled" type="submit">Registrarse</button>
+    <button matButton="tonal" type="button" [routerLink]="['/login']">Ya tengo una cuenta</button>
+  </form>
+</div>

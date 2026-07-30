@@ -20,21 +20,27 @@ public class ProductoController {
         this.productoService = productoService;
     }
 
-    @GetMapping("/")
+    @GetMapping("/listar")
     @PreAuthorize("hasAnyRole('USER', 'SUPER_ADMIN')")
     public List<ProductoDTO> listarProductos(){
         return productoService.listarProductos();
     }
 
-    @PostMapping("/")
+    @PostMapping("/registrar")
     @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
-    public ProductoDTO crearProducto (@RequestBody Producto unProducto){
+    public ProductoDTO crearProducto (@RequestBody ProductoDTO unProducto){
         return productoService.crearProducto(unProducto);
+    }
+
+    @PostMapping("/guardar")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
+    public ProductoDTO guardarProducto (@RequestBody ProductoDTO unProducto){
+        return productoService.guardarProducto(unProducto);
     }
 
     @PatchMapping("/actualizar")
     @PreAuthorize("hasAnyRole('SUPER_ADMIN')")
-    public ProductoDTO actualizarProducto(@RequestBody Producto unProducto){
+    public ProductoDTO actualizarProducto(@RequestBody ProductoDTO unProducto){
         return productoService.actualizarProducto(unProducto);
     }
 
