@@ -81,6 +81,7 @@ export class ActualizarProducto {
       cantidadEnStock: 0,
       categoria: 0,
     });
+    this.actualizarForm().reset();
     this.resetRequested.emit();
   }
 
@@ -115,6 +116,7 @@ export class ActualizarProducto {
           next: (respuesta) => {
             this._snackBar.open('Producto guardado!', 'Cerrar');
             this.guardado.emit();
+            this.limpiarForm();
           },
           error: (error: HttpErrorResponse) => {
             this.errorHandler.handle(error);

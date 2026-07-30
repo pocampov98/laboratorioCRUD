@@ -56,6 +56,7 @@ export class ActualizarCategoria {
       nombre: '',
       descripcion: '',
     });
+    this.actualizarForm().reset();
     this.resetRequested.emit();
   }
 
@@ -88,6 +89,7 @@ export class ActualizarCategoria {
             console.log(respuesta);
             this._snackBar.open('Categoria guardada!', 'Cerrar');
             this.guardado.emit();
+            this.limpiarForm();
           },
           error: (error: HttpErrorResponse) => {
             this.errorHandler.handle(error);

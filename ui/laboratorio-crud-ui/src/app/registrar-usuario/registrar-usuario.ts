@@ -4,7 +4,7 @@ import { RegistroRequest } from './registro-request';
 import { Router, RouterLink } from '@angular/router';
 import { DestroyRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { form, required, submit, FormField } from '@angular/forms/signals';
+import { form, required, submit, FormField, email, pattern } from '@angular/forms/signals';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -41,10 +41,33 @@ export class RegistrarUsuario {
   });
 
   registroForm = form(this.registroRequest, (fieldPath) => {
-    required(fieldPath.name, { message: 'Este campo es requerido.' });
-    required(fieldPath.lastname, { message: 'Este campo es requerido.' });
-    required(fieldPath.email, { message: 'Este campo es requerido.' });
-    required(fieldPath.password, { message: 'Este campo es requerido.' });
+    required(fieldPath.name, {
+      message: 'Este campo es requerido.',
+    });
+
+    pattern(fieldPath.name, /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/, {
+      message: 'El nombre solo puede contener letras.',
+    });
+
+    required(fieldPath.lastname, {
+      message: 'Este campo es requerido.',
+    });
+
+    pattern(fieldPath.lastname, /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/, {
+      message: 'El apellido solo puede contener letras.',
+    });
+
+    required(fieldPath.email, {
+      message: 'Este campo es requerido.',
+    });
+
+    email(fieldPath.email, {
+      message: 'Ingrese un correo electrónico válido.',
+    });
+
+    required(fieldPath.password, {
+      message: 'Este campo es requerido.',
+    });
   });
 
   onSubmit(event: Event): void {

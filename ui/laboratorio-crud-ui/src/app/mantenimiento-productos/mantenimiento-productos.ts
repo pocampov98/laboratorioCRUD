@@ -76,9 +76,9 @@ export class MantenimientoProductos implements OnInit {
     });
   }
 
-  eliminar(producto: ProductoDto) {
+  eliminar(id: number) {
     this.productoService
-      .eliminar(producto.id)
+      .eliminar(id)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (respuesta) => {

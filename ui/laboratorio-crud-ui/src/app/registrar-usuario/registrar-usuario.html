@@ -12,6 +12,12 @@
         type="text"
         placeholder="Tu nombre"
       />
+
+      @if (registroForm.name().touched() && registroForm.name().errors().length) {
+        <mat-error>
+          {{ registroForm.name().errors()[0].message }}
+        </mat-error>
+      }
     </mat-form-field>
 
     <mat-form-field>
@@ -23,6 +29,12 @@
         type="text"
         placeholder="Tu apellido"
       />
+
+      @if (registroForm.lastname().touched() && registroForm.lastname().errors().length) {
+        <mat-error>
+          {{ registroForm.lastname().errors()[0].message }}
+        </mat-error>
+      }
     </mat-form-field>
 
     <mat-form-field>
@@ -34,6 +46,12 @@
         type="email"
         placeholder="tu@correo.com"
       />
+
+      @if (registroForm.email().touched() && registroForm.email().errors().length) {
+        <mat-error>
+          {{ registroForm.email().errors()[0].message }}
+        </mat-error>
+      }
     </mat-form-field>
 
     <mat-form-field>
@@ -45,6 +63,12 @@
         type="password"
         placeholder="••••••••"
       />
+
+      @if (registroForm.password().touched() && registroForm.password().errors().length) {
+        <mat-error>
+          {{ registroForm.password().errors()[0].message }}
+        </mat-error>
+      }
     </mat-form-field>
 
     <button matButton="filled" type="submit">Registrarse</button>
